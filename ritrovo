@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritrovo</title>
+<style>
+:root{--bg:#f4f7f7;--hero:#e6eeee;--card:#fff;--text:#14232b;--mut:#6b7f87;--line:#e1e8ea;--pri:#2f5d73;--onpri:#fff;--acc:#0b8a76;--accsoft:#dff1ee;--soft:#eef4f4;--sel:#eaf1f1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11191d;--hero:#16242a;--card:#1a262c;--text:#e8f0f2;--mut:#8ea3ab;--line:#2a3a41;--pri:#5b94b0;--onpri:#0e171b;--acc:#2fc0a8;--accsoft:#1b3a38;--soft:#213038;--sel:#20313a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11191d;--hero:#16242a;--card:#1a262c;--text:#e8f0f2;--mut:#8ea3ab;--line:#2a3a41;--pri:#5b94b0;--onpri:#0e171b;--acc:#2fc0a8;--accsoft:#1b3a38;--soft:#213038;--sel:#20313a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{border-right:0!important;border-bottom:1px solid var(--line)}}
+aside{background:var(--card);border-right:1px solid var(--line);padding:20px 16px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:22px}.logo b{color:var(--acc)}
+.lab{font-size:10px;letter-spacing:1.5px;color:var(--mut);font-weight:700;margin:16px 0 8px;display:flex;justify-content:space-between}
+.g{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:9px 10px;border-radius:10px;text-align:left;font-weight:600;margin-bottom:4px}
+.g.on{background:var(--sel)}.g i{width:8px;height:8px;border-radius:50%;background:var(--acc)}.g small{margin-left:auto;color:var(--mut)}
+.bar{display:flex;gap:8px;margin:10px 0}
+.pri{background:var(--pri);color:var(--onpri);border:0;border-radius:999px;padding:10px 16px;font-weight:700}
+.pri.wide{flex:1}.ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card)}.ico.sm{width:26px;height:26px;font-size:12px;padding:0;vertical-align:middle;margin-right:6px}
+.pop{background:var(--soft);border-radius:12px;padding:10px;margin-bottom:8px}
+input,textarea{width:100%;padding:9px 10px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.mem{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--mut)}
+.av{width:26px;height:26px;border-radius:50%;background:var(--pri);color:var(--onpri);font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tu{background:var(--soft);border-radius:999px;font-size:10px;padding:1px 7px}
+.err{color:#c24141;font-size:12px;min-height:16px}.mut{color:var(--mut)}
+.hero{background:linear-gradient(135deg,var(--hero),var(--bg));padding:24px 28px 18px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.chip{display:inline-block;background:var(--accsoft);color:var(--acc);border-radius:999px;padding:4px 10px;font-size:10px;letter-spacing:1px;font-weight:700;text-transform:uppercase;margin-right:6px}
+.chip.w{background:var(--card);color:var(--text);text-transform:none;letter-spacing:0;font-weight:500;font-size:11px}
+h1{font-size:44px;letter-spacing:-1.5px;margin:12px 0 2px;line-height:1.05}@media(max-width:600px){h1{font-size:32px}}
+.next{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.nc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.dn{width:40px;height:40px;border-radius:10px;background:var(--accsoft);color:var(--acc);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.banner{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.rs{display:flex;gap:8px;flex-wrap:wrap}
+.r{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px}
+.r.yes.on{background:var(--acc);color:#fff;border-color:var(--acc)}.r.maybe.on{background:#d49a1f;color:#222;border-color:#d49a1f}.r.no.on{background:#c24141;color:#fff;border-color:#c24141}
+.body{display:grid;grid-template-columns:1fr 300px;gap:18px;padding:22px 28px}
+@media(max-width:1000px){.body{grid-template-columns:1fr;padding:16px}.hero{padding:18px 16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch small{font-size:10px;letter-spacing:1.5px;color:var(--mut);font-weight:700}.ch b{font-size:18px;text-transform:capitalize;display:block}
+.nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dh{font-size:10px;letter-spacing:1px;color:var(--mut);text-align:center;padding:6px 0;font-weight:700}
+.cell{min-height:72px;border:0;border-radius:10px;background:transparent;text-align:left;padding:6px;display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:12px;overflow:hidden}
+@media(max-width:600px){.cell{min-height:54px;padding:3px}}
+.cell.out{visibility:hidden}.cell.sel{background:var(--sel)}
+.cell .n{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center}.cell.today .n{background:var(--acc);color:#fff}
+.tag{background:var(--accsoft);color:var(--acc);border-radius:5px;padding:1px 5px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side{border-top:4px solid var(--acc)}
+.side .dl{font-size:10px;letter-spacing:1.5px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.side h2{margin:2px 0 8px;font-size:22px}.meta{color:var(--mut);margin:3px 0}
+.ask{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px}.ask b{display:block;margin-bottom:8px}
+.who{font-size:12px;color:var(--mut);margin-top:8px;display:grid;gap:2px}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:12px;padding:0;margin-top:8px}
+.code{background:var(--soft);border-radius:6px;padding:2px 7px;font-family:ui-monospace,monospace;letter-spacing:2px;font-weight:700;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}.gal img.big{grid-column:1/-1;aspect-ratio:auto;cursor:zoom-out}
+.map{display:inline-block;margin:4px 0;color:var(--acc);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">Ritrovo<b>.</b></div>
+  <div class="lab">I TUOI GRUPPI</div>
+  <div id="list"></div>
+  <div class="bar"><button class="pri wide" data-act="pop" data-p="pc">+ Crea</button><button class="ico" data-act="pop" data-p="pj" title="Entra con codice">🔑</button></div>
+  <div id="pc" class="pop" hidden><input id="gname" placeholder="Nome del gruppo" maxlength="40"><button class="pri" data-act="create">Crea gruppo</button></div>
+  <div id="pj" class="pop" hidden><input id="gcode" placeholder="Codice invito" maxlength="6"><button class="pri" data-act="join">Entra</button></div>
+  <p id="err" class="err"></p>
+  <div id="members"></div>
+</aside>
+<main>
+  <div id="empty" class="mut" style="padding:60px 28px">Crea un gruppo o entra con un codice invito per iniziare.</div>
+  <div id="grp" hidden>
+    <section class="hero">
+      <div class="top"><div id="chips"></div><button class="pri" data-act="toggleForm">+ Nuovo evento</button></div>
+      <h1 id="gtitle"></h1>
+      <div id="renameWrap" class="card" hidden style="margin-top:10px;max-width:420px"><input id="rname" maxlength="40" placeholder="Nome del gruppo"><button class="pri" data-act="saveName">Salva</button> <button class="r" data-act="rename">Annulla</button></div>
+      <div class="mut" style="font-size:16px">Organizza il prossimo incontro con la tua comitiva.</div>
+      <div id="formWrap" class="card" hidden style="margin-top:14px;max-width:520px">
+        <input id="etitle" placeholder="Titolo (es. Poker)" maxlength="80">
+        <div class="two"><input id="edate" type="date"><input id="etime" type="time"></div>
+        <input id="eplace" placeholder="Nome del luogo (es. Casa Jolia)" maxlength="80">
+        <input id="eaddr" placeholder="Indirizzo preciso (via, numero, città)" maxlength="140">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><button class="r" type="button" data-act="geo">📍 Usa la mia posizione attuale</button><span id="geoSt" class="mut" style="font-size:12px"></span></div>
+        <textarea id="enote" rows="2" placeholder="Note (facoltativo)" maxlength="300"></textarea>
+        <label class="r" style="display:inline-block;margin-bottom:8px">🖼 Aggiungi foto (max 4)<input id="eimg" type="file" accept="image/*" multiple hidden></label><div id="prev" class="thumbs"></div>
+        <button class="pri" data-act="addEv">Pubblica</button>
+      </div>
+      <div id="nextbox"></div>
+    </section>
+    <div class="body"><div class="card" id="cal"></div><div id="side"></div></div>
+  </div>
+</main>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let assets,pending=[],geo=null,db,user,uid,groups=[],cur=null,events=[],names={},pend=new Set(),unsubE=null,view=new Date(),selDay=null;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const setErr=t=>{$('#err').textContent=t||''};
+const nm=i=>(names[i]||'…')+(i===uid?' (tu)':'');
+const ini=i=>(names[i]||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const fd=(d,o)=>new Date(d+'T00:00').toLocaleDateString('it-IT',o);
+async function init(){
+  try{user=await claude.use('user');db=await claude.use('db');}catch(e){}
+  try{assets=await claude.use('assets');}catch(e){}
+  if(!db||!user){$('#empty').textContent='Apri la pagina da claude.ai con il tuo account per usare l’app.';return}
+  uid=await user.id();if(!uid){$('#empty').textContent='Accedi per usare l’app.';return}
+  ensureNames([uid]);
+  db.collection('groups').where('members','array-contains',uid).onSnapshot(s=>{
+    groups=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    if(cur&&!groups.find(g=>g.id===cur)){cur=null;stopEv()}
+    if(!cur&&groups.length)select(groups[0].id);else renderAll();
+  },e=>setErr('Errore: '+(e&&e.message||e)));
+}
+function ensureNames(ids){
+  const miss=ids.filter(i=>!(i in names)&&!pend.has(i));if(!miss.length)return;
+  miss.forEach(i=>pend.add(i));
+  user.profiles(miss).then(ps=>{miss.forEach(i=>{names[i]=(ps[i]&&ps[i].name)||'Qualcuno';pend.delete(i)});renderAll()})
+  .catch(()=>miss.forEach(i=>{names[i]='Qualcuno';pend.delete(i)}));
+}
+function stopEv(){if(unsubE){unsubE();unsubE=null}events=[]}
+const grp=()=>groups.find(g=>g.id===cur);
+const resp=e=>{const r={yes:[],maybe:[],no:[]};Object.keys(e).forEach(k=>{if(k.startsWith('r_')&&r[e[k]])r[e[k]].push(k.slice(2))});return r};
+function select(id){
+  cur=id;view=new Date();selDay=iso(new Date());stopEv();$('#renameWrap').hidden=true;
+  unsubE=db.collection('groups/'+id+'/events').onSnapshot(s=>{
+    events=s.docs.map(d=>Object.assign({id:d.id},d.data()));
+    const ids=new Set(grp()?grp().members:[]);events.forEach(e=>{ids.add(e.by);Object.keys(e).forEach(k=>{if(k.startsWith('r_'))ids.add(k.slice(2))})});
+    ensureNames([...ids].filter(Boolean));renderAll();
+  },e=>setErr('Errore eventi: '+(e&&e.message||e)));
+  renderAll();
+}
+function nextEv(){const t=iso(new Date());return events.filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0]}
+function renderAll(){
+  $('#list').innerHTML=groups.map(g=>`<button class="g ${g.id===cur?'on':''}" data-act="sel" data-id="${esc(g.id)}"><i></i>${esc(g.name)}<small>${g.members.length}</small></button>`).join('');
+  const g=grp();$('#grp').hidden=!g;$('#empty').hidden=!!g;
+  if(!g){$('#members').innerHTML='';return}
+  const ev=nextEv();
+  let rel='';if(ev){const n=Math.round((new Date(ev.date+'T00:00')-new Date(iso(new Date())+'T00:00'))/864e5);rel='Prossimo evento: '+(n===0?'Oggi':n===1?'Domani':'tra '+n+' giorni')}
+  $('#chips').innerHTML=`<span class="chip">● ${esc(g.name)}</span>`+(g.owner===uid?`<button class="ico sm" data-act="rename" title="Modifica il nome del gruppo">✏️</button>`:'')+(rel?`<span class="chip w">${rel}</span>`:'');
+  $('#gtitle').textContent=g.name;
+  $('#members').innerHTML=`<div class="lab"><span>MEMBRI · ${g.members.length}</span></div>`+g.members.map(m=>`<div class="mem"><span class="av">${esc(ini(m))}</span>${esc(names[m]||'…')}${m===uid?' <span class="tu">tu</span>':''}</div>`).join('')+
+   `<hr><div class="mut">Codice invito<br><span class="code">${esc(g.code)}</span></div><button class="lnk" data-act="leave">Esci dal gruppo</button>`;
+  if(ev){const r=resp(ev),tot=r.yes.length+r.maybe.length+r.no.length,mine=ev['r_'+uid];
+    $('#nextbox').innerHTML=`<div class="next"><div class="nc"><div class="dn">${ev.date.slice(8)}</div><div><b>${esc(ev.title)}</b><div class="mut" style="font-size:12px">🗓 ${esc(fd(ev.date,{weekday:'short',day:'numeric',month:'short'}))}${ev.time?' · 🕐 '+esc(ev.time):''}${ev.place?' · 📍 '+esc(ev.place):''}</div></div></div><div class="mut" style="font-size:12px"><span class="av">${esc(ini(ev.by))}</span> ${g.members.length} ${g.members.length===1?'membro':'membri'} · ${tot} ${tot===1?'risposta':'risposte'}</div></div>`+
+    (mine?'':`<div class="banner"><span>Un’occasione per stare insieme: ci sei per “${esc(ev.title)}”?</span>${btns(ev,r,mine)}</div>`);
+  }else $('#nextbox').innerHTML='';
+  renderCal();renderSide();
+}
+function btns(e,r,mine){return `<div class="rs">${[['yes','✓ Ci sono'],['maybe','? Forse'],['no','✕ Non ci sono']].map(([k,l])=>`<button class="r ${k} ${mine===k?'on':''}" data-act="rsvp" data-id="${esc(e.id)}" data-v="${k}">${l}${r[k].length?' · '+r[k].length:''}</button>`).join('')}</div>`}
+function renderCal(){
+  const y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),today=iso(new Date());
+  let h=`<div class="ch"><div><small>CALENDARIO</small><b>${first.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</b></div><div class="nav"><button data-act="prev">‹</button><button data-act="next">›</button></div></div><div class="grid">`+['LUN','MAR','MER','GIO','VEN','SAB','DOM'].map(x=>`<div class="dh">${x}</div>`).join('');
+  for(let i=0;i<off;i++)h+='<div class="cell out"></div>';
+  for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),es=events.filter(e=>e.date===k);
+    h+=`<button class="cell ${k===today?'today':''} ${k===selDay?'sel':''}" data-act="day" data-d="${k}"><span class="n">${d}</span>${es.slice(0,2).map(e=>`<span class="tag">${esc(e.title)}</span>`).join('')}${es.length>2?`<span class="mut">+${es.length-2}</span>`:''}</button>`}
+  $('#cal').innerHTML=h+'</div>';
+}
+function mapUrl(e){const q=(typeof e.lat==='number'&&typeof e.lng==='number')?e.lat+','+e.lng:[e.addr,e.place].filter(Boolean).join(' ');return q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):''}
+function renderSide(){
+  const g=grp(),es=events.filter(e=>e.date===selDay).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  if(!es.length){$('#side').innerHTML=`<div class="card side"><div class="dl">${esc(selDay?fd(selDay,{weekday:'short',day:'numeric',month:'short'}):'')}</div><h2>Nessun evento</h2><div class="mut">Scegli un altro giorno o crea un evento con “Nuovo evento”.</div></div>`;return}
+  $('#side').innerHTML=es.map(e=>{const r=resp(e),mine=e['r_'+uid],l=a=>a.map(i=>esc(nm(i))).join(', ')||'—';
+    return `<div class="card side"><div class="dl">${esc(fd(e.date,{weekday:'short',day:'numeric',month:'short'}))}</div><h2>${esc(e.title)}</h2>
+    ${e.time?`<div class="meta">🕐 ${esc(e.time)}</div>`:''}${e.place?`<div class="meta">📍 ${esc(e.place)}</div>`:''}${e.addr?`<div class="meta">${esc(e.addr)}</div>`:''}${typeof e.lat==='number'?`<div class="meta" style="font-size:11px">${e.lat.toFixed(5)}, ${e.lng.toFixed(5)}</div>`:''}${mapUrl(e)?`<a class="map" href="${mapUrl(e)}" target="_blank" rel="noopener noreferrer">🗺 Apri su Maps</a>`:''}${e.note?`<div class="meta">${esc(e.note)}</div>`:''}${(e.imgs&&e.imgs.length)?`<div class="gal">${e.imgs.map(i=>`<img data-act="zoom" src="/_blob/${esc(i)}" alt="Foto dell’evento" loading="lazy">`).join('')}</div>`:''}
+    <div class="ask"><b>Partecipiamo?</b>${btns(e,r,mine)}</div>
+    <div class="who"><div>✓ ${l(r.yes)}</div><div>? ${l(r.maybe)}</div><div>✕ ${l(r.no)}</div></div>
+    <div class="mut" style="font-size:12px;margin-top:8px">Creato da ${esc(nm(e.by))}</div>${(e.by===uid||g.owner===uid)?`<button class="lnk" data-act="del" data-id="${esc(e.id)}">Elimina evento</button>`:''}</div>`}).join('');
+}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,g=grp();setErr('');
+  try{
+  if(a==='sel')select(b.dataset.id);
+  else if(a==='pop'){const p=$('#'+b.dataset.p);const was=p.hidden;$('#pc').hidden=$('#pj').hidden=true;p.hidden=!was}
+  else if(a==='prev'){view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()}
+  else if(a==='next'){view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()}
+  else if(a==='day'){selDay=b.dataset.d;renderCal();renderSide()}
+  else if(a==='create'){
+    const name=$('#gname').value.trim();if(!name)return setErr('Inserisci un nome.');
+    const code=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
+    const ref=await db.collection('groups').add({name,code,owner:uid,members:[uid],created:Date.now()});
+    $('#gname').value='';$('#pc').hidden=true;select(ref.id);
+  }else if(a==='join'){
+    const code=$('#gcode').value.trim().toUpperCase();if(!code)return setErr('Inserisci il codice.');
+    const s=await db.collection('groups').where('code','==',code).get();if(s.empty)return setErr('Codice non valido.');
+    const d=s.docs[0],data=d.data();
+    if(!data.members.includes(uid))await db.doc('groups/'+d.id).update({members:[...data.members,uid]});
+    $('#gcode').value='';$('#pj').hidden=true;select(d.id);
+  }else if(a==='geo'){
+    if(!navigator.geolocation)return setErr('Geolocalizzazione non disponibile: scrivi l’indirizzo.');
+    $('#geoSt').textContent='Cerco la posizione…';
+    navigator.geolocation.getCurrentPosition(p=>{geo={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};$('#geoSt').textContent='✓ Posizione salvata ('+geo.lat+', '+geo.lng+')'},()=>{$('#geoSt').textContent='';setErr('Posizione non disponibile: scrivi l’indirizzo.')},{enableHighAccuracy:true,timeout:10000});
+  }else if(a==='zoom'){b.classList.toggle('big')
+  }else if(a==='rename'&&g&&g.owner===uid){
+    const w=$('#renameWrap');w.hidden=!w.hidden;if(!w.hidden){$('#rname').value=g.name;$('#rname').focus()}
+  }else if(a==='saveName'&&g&&g.owner===uid){
+    const n=$('#rname').value.trim();if(!n)return setErr('Il nome non può essere vuoto.');
+    await db.doc('groups/'+g.id).update({name:n});$('#renameWrap').hidden=true;
+  }else if(a==='leave'&&g){
+    if(confirm('Vuoi uscire da “'+g.name+'”?'))await db.doc('groups/'+g.id).update({members:g.members.filter(m=>m!==uid)});
+  }else if(a==='toggleForm'){const w=$('#formWrap');w.hidden=!w.hidden;if(!w.hidden)$('#edate').value=selDay||iso(new Date())}
+  else if(a==='addEv'&&g){
+    const title=$('#etitle').value.trim(),date=$('#edate').value;if(!title||!date)return setErr('Titolo e data sono obbligatori.');
+    const imgs=[];
+    if(pending.length){
+      if(!assets)return setErr('Il caricamento delle foto non è disponibile per il tuo account.');
+      $('#geoSt').textContent='Carico le foto…';
+      for(const f of pending){const r=await assets.upload(await shrink(f));imgs.push(r.id)}
+    }
+    const nev={title,date,time:$('#etime').value,place:$('#eplace').value.trim(),addr:$('#eaddr').value.trim(),note:$('#enote').value.trim(),imgs,by:uid,['r_'+uid]:'yes',created:Date.now()};
+    if(geo){nev.lat=geo.lat;nev.lng=geo.lng}
+    await db.collection('groups/'+g.id+'/events').add(nev);
+    ['#etitle','#etime','#eplace','#eaddr','#enote'].forEach(s=>$(s).value='');pending=[];geo=null;$('#prev').innerHTML='';$('#geoSt').textContent='';$('#eimg').value='';$('#formWrap').hidden=true;selDay=date;view=new Date(date+'T00:00');
+  }else if(a==='rsvp'&&g){
+    const e=events.find(x=>x.id===b.dataset.id);
+    await db.doc('groups/'+g.id+'/events/'+b.dataset.id).update({['r_'+uid]:e&&e['r_'+uid]===b.dataset.v?'':b.dataset.v});
+  }else if(a==='del'&&g){if(confirm('Eliminare questo evento?'))await db.doc('groups/'+g.id+'/events/'+b.dataset.id).delete()}
+  }catch(e){setErr('Operazione non riuscita: '+(e&&e.message||e))}
+});
+async function shrink(f){try{const bm=await createImageBitmap(f);const s=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return b||f}catch(e){return f}}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='eimg')return;
+  pending=[...e.target.files].slice(0,4);$('#prev').innerHTML='';
+  pending.forEach(f=>{const r=new FileReader();r.onload=()=>{const i=document.createElement('img');i.src=r.result;$('#prev').appendChild(i)};r.readAsDataURL(f)});
+  if(!assets)setErr('Il caricamento delle foto non è disponibile per il tuo account.');
+});
+init();
+</script>
+</body>
+</html>
